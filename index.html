@@ -2351,7 +2351,7 @@ function builtinMeta(mod){
     return {key:'speaking_core', title:BUILTIN_INFO.speaking.title, meta:`Part 1 ${(SPEAKING_BASE.part1 || []).length} 个话题 / ${p1q} 问 · Part 2 ${(SPEAKING_BASE.part2 || []).length} 题`, note:'仅话题、题目与 Part 2 答题要点，无参考答案'};
   }
   const items = (WRITING_BASE.sections || []).reduce((n, s) => n + s.items.length, 0);
-  return {key:'writing_core', title:BUILTIN_INFO.writing.title, meta:`Task 1 / Task 2 · ${(WRITING_BASE.sections || []).length} 个功能板块 · ${items} 条句式`, note:'来自你提供的文档 · 支持复制与掌握标记'};
+  return {key:'writing_core', title:BUILTIN_INFO.writing.title, meta:`Task 1 / Task 2 · ${(WRITING_BASE.sections || []).length} 个功能板块 · ${items} 条句式`, note:'内置写作资料 · 支持复制与掌握标记'};
 }
 function materialCount(mod){
   return mod === 'listening' ? getListeningMaterials().length : mod === 'reading' ? READING_MATS.length : mod === 'speaking' ? SPEAKING_MATS.length : WRITING_MATS.length;

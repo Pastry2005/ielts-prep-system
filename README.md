@@ -1,12 +1,12 @@
 # 雅思备考系统 · IELTS Prep System
 
-A single-file, zero-dependency, responsive IELTS preparation web app covering Listening, Reading, Speaking, and Writing. All practice progress stays in the current browser's local storage—no account, no server, no upload.
-单文件、零依赖、响应式的雅思备考网页，包含听力、阅读、口语、写作四个模块。练习进度只保存在当前浏览器本地，不需要账号，也不会上传到服务器。
+A single-file, zero-dependency, responsive IELTS preparation web app covering Listening, Reading, Speaking, and Writing. All practice progress stays in the current browser's local storage—no account, no server, and progress is never uploaded. Audio playback uses public third-party text-to-speech endpoints; see "Audio & network" below.
+单文件、零依赖、响应式的雅思备考网页，包含听力、阅读、口语、写作四个模块。练习进度只保存在当前浏览器本地，不需要账号，也不会上传服务器；音频播放会请求公开第三方朗读接口，详见下方「音频与网络说明」。
 
 **Live app / 在线使用:** https://pastry2005.github.io/ielts-prep-system/
 
-> One unified responsive version for desktop and mobile. Download `index.html` and open it in any modern browser to use it offline.
-> 电脑与手机共用同一个响应式版本，不再拆分「电脑版 / 手机版」。下载 `index.html` 用现代浏览器打开即可离线使用。
+> One unified responsive version for desktop and mobile. Download `index.html` and open it in any modern browser. The page can load offline, but audio playback may require network access unless your browser or device provides a usable English system voice.
+> 电脑与手机共用同一个响应式版本，不再拆分「电脑版 / 手机版」。下载 `index.html` 用现代浏览器打开即可；页面本身可离线加载，但音频播放可能需要联网，除非浏览器或设备提供可用的系统英语语音。
 
 ---
 
@@ -28,6 +28,12 @@ A single-file, zero-dependency, responsive IELTS preparation web app covering Li
 - Different browsers, devices, or browser profiles have independent progress. To let several people share one computer without mixing their data, use separate browser profiles (for example, Chrome/Edge profiles) or separate browsers.
 - Clearing site data, using a private/incognito window, or switching devices will not carry progress over. There is currently no automatic cross-device sync; use backup export/import.
 - The app interface is currently in Chinese. This README and the repository description are bilingual.
+
+### Audio & network
+
+- Practice progress, material parsing, and AI-assisted pack building stay in the browser and are not uploaded.
+- When you play audio, the word or sentence text is sent as URL query parameters to public third-party text-to-speech services: `dict.youdao.com` is tried first for single words, and `fanyi.baidu.com` is used as a fallback (and first for sentences on touch devices). If those requests fail, the app falls back to the browser's built-in `speechSynthesis`; whether that voice is available or works offline depends on the device and browser.
+- No account or progress data is included in those audio requests, but the text being played is sent to the third-party service. If you import private or unpublished material and play its audio, that text will be sent to these services.
 
 ### Content & copyright notice
 
@@ -56,6 +62,12 @@ A single-file, zero-dependency, responsive IELTS preparation web app covering Li
 - 不同浏览器、不同设备或不同浏览器用户配置之间进度相互独立。多人共用一台电脑时，建议各自使用不同的浏览器用户配置（Chrome / Edge 的「个人资料」）或不同浏览器。
 - 清除网站数据、使用无痕/隐私窗口或更换设备后，原进度不会保留或自动同步；目前请通过导出/导入备份迁移进度。
 - 目前应用界面为中文，本 README 与仓库简介为中英双语。
+
+### 音频与网络说明
+
+- 练习进度、资料解析与 AI 资料助手均在浏览器本地完成，不上传进度或资料。
+- 播放音频时，单词或句子文本会作为 URL 参数发送给公开第三方朗读服务：单词优先请求 `dict.youdao.com`，失败后回退到 `fanyi.baidu.com`（手机端整句优先使用百度）；这些请求失败后，再回退到浏览器内置的 `speechSynthesis`，它是否可用、能否离线工作取决于设备和浏览器提供的语音。
+- 这些请求不包含账号或进度信息，但所播放的文本会发送给第三方服务。如果你导入了私密或未公开的材料并播放其音频，相应文本也会发送给这些服务。
 
 ### 内容说明与版权声明
 
